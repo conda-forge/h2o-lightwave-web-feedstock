@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: h2o-lightwave-web
+  version: "1.8.18"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://github.com/h2oai/wave/archive/v${{ version }}.tar.gz
+  sha256: 29e9cfda60b09589146fde59c92dd7be273e49a0827cb1b3f272c52572d9b189
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install ./py/h2o_lightwave_web -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - hatchling
+    - pip
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - h2o_lightwave_web
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  description: Web assets for H2O Lightwave.
+  summary: Web assets package for H2O Lightwave apps.
+  license: Apache-2.0
+  license_file:
+    - LICENSE
+    - NOTICE
+    - py/h2o_lightwave_web/LICENSE
+  homepage: https://wave.h2o.ai/
+  repository: https://github.com/h2oai/wave/tree/main/py/h2o_lightwave_web
+  documentation: https://wave.h2o.ai/
+
+extra:
+  recipe-maintainers:
+    - rxm7706
